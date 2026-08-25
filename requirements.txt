@@ -1,0 +1,6 @@
+requests>=2.28
+PyYAML>=6.0
+
+# Optional — only needed if you enable the LLM filter (settings.llm.enabled):
+#   pip install anthropic
+# and set ANTHROPIC_API_KEY in your environment.
