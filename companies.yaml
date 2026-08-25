@@ -1,0 +1,133 @@
+# ============================================================================
+# Company registry — the ATS boards we poll directly (fresh + legal + free).
+#
+# These are the SAME rails hiring.cafe indexes (Greenhouse / Lever / Ashby).
+# Polling the ATS directly means you see a role the moment it's posted, before
+# it propagates to LinkedIn/Indeed — that's the "first 100 applicants" edge.
+#
+# All slugs below were verified live (had open postings at setup time).
+# To add a company, open its careers page and read the slug from the URL:
+#   boards.greenhouse.io/<slug>          ->  greenhouse
+#   jobs.lever.co/<slug>                 ->  lever
+#   jobs.ashbyhq.com/<slug>              ->  ashby      (case-sensitive)
+#   apply.workable.com/<slug>            ->  workable
+#   <tenant>.<host>.myworkdayjobs.com/<site>  ->  workday
+#       e.g. salesforce.wd12.myworkdayjobs.com/External_Career_Site becomes
+#       {tenant: salesforce, host: wd12, site: External_Career_Site}
+# Then run:  python run.py --list-sources   to confirm it loads.
+#
+# Note on iCIMS: it has no public read API (unlike the five above), so it can't
+# be polled directly. iCIMS-hosted roles are still caught via the Adzuna
+# aggregator layer (enable it in config.yaml). See README > "iCIMS".
+# ============================================================================
+
+greenhouse:
+  - databricks
+  - stripe
+  - datadog
+  - anthropic
+  - mongodb
+  - samsara
+  - brex
+  - cloudflare
+  - verkada
+  - elastic
+  - pinterest
+  - block
+  - reddit
+  - gitlab
+  - twilio
+  - affirm
+  - airbnb
+  - figma
+  - coinbase
+  - lyft
+  - flexport
+  - asana
+  - robinhood
+  - instacart
+  - nuro
+  - gusto
+  - vercel
+  - faire
+  - sofi
+  - duolingo
+  - chime
+  - carta
+  - gemini
+  - discord
+  - airtable
+  - betterment
+  - dropbox
+  - webflow
+  - calendly
+  - lattice
+  # --- DC-area employers (onsite/hybrid roles land in the DC metro) ---
+  - appian          # McLean VA — strong PM pipeline
+  - idme            # McLean VA
+  - expel           # Herndon VA
+  - shift5          # Rosslyn/Arlington VA
+  - virtru          # Washington DC
+  - huntress        # Columbia MD / remote
+  - raft            # McLean VA
+  - 2u              # Lanham MD
+  - costar          # Washington DC
+  - hawkeye360      # Herndon VA
+  - axios           # Arlington VA
+
+lever:
+  - gopuff
+  - palantir
+  - spotify
+  - ro
+  - highspot
+  - swordhealth
+  - fiscalnote      # Washington DC
+
+ashby:
+  - openai
+  - Cohere
+  - ramp
+  - Cursor
+  - notion
+  - Vanta
+  - Replit
+  - Perplexity
+  - Baseten
+  - Ashby
+  - Supabase
+  - Watershed
+  - Render
+  - Modal
+  - Braintrust
+  - Linear
+  - Warp
+  - Substack
+  - Posthog
+  - Railway
+  - ModernTreasury
+  - Neon
+  - Runway
+  - Zed
+  - primer          # DC-area — NatSec/AI
+  - morningconsult  # Washington DC
+
+workable:
+  # Slugs are SMB-heavy and must be read from the apply.workable.com/<slug> URL.
+  - zego
+
+workday:
+  # {tenant, host, site} read straight off the company's myworkdayjobs.com URL.
+  # `search` narrows a huge board server-side (needed for gov contractors, whose
+  # boards have thousands of roles — without it the relevant ones stay buried).
+  - {tenant: salesforce, host: wd12, site: External_Career_Site}
+  - {tenant: nvidia, host: wd5, site: NVIDIAExternalCareerSite}
+  - {tenant: adobe, host: wd5, site: external_experienced}
+  - {tenant: mastercard, host: wd1, site: CorporateCareers}
+  - {tenant: target, host: wd5, site: targetcareers}
+  - {tenant: workday, host: wd5, site: Workday}
+  # --- DC-area gov contractors / employers (searched for product roles) ---
+  - {tenant: icf, host: wd5, site: ICFExternal_Career_Site, search: product}       # Reston VA
+  - {tenant: guidehouse, host: wd1, site: External, search: product}               # McLean VA
+  - {tenant: leidos, host: wd5, site: External, search: product manager}           # Reston VA
+  - {tenant: fanniemae, host: wd1, site: FannieMaeCareers, search: product manager} # Washington DC

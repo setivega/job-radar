@@ -1,0 +1,177 @@
+profiles:
+  pm:
+    label: PM transition · no prior PM/BA experience required
+    title_include:
+    - product manager
+    - product management
+    - associate product manager
+    - \bapm\b
+    - product owner
+    - technical product manager
+    - product analyst
+    title_exclude:
+    - senior
+    - \bsr\.?\b
+    - staff
+    - principal
+    - \blead\b
+    - group product
+    - \bgpm\b
+    - director
+    - head of
+    - \bvp\b
+    - chief
+    - \biii\b
+    - intern
+    remote_us_ok: true
+    location_include:
+    - washington,?\s*d\.?c\.?
+    - \bd\.?c\.?\b
+    - district of columbia
+    - arlington
+    - alexandria
+    - mclean
+    - reston
+    - tysons
+    - bethesda
+    - rockville
+    location_exclude:
+    - canada
+    - united kingdom
+    - \buk\b
+    - ireland
+    - germany
+    - france
+    - india
+    - singapore
+    - australia
+    - europe
+    - emea
+    - apac
+    - latam
+    - toronto
+    - vancouver
+    - montreal
+    - ontario
+    - dublin
+    - london
+    - berlin
+    - munich
+    - paris
+    - amsterdam
+    - tel aviv
+    - bengaluru
+    - bangalore
+    - hyderabad
+    - gurgaon
+    - pune
+    - sydney
+    - melbourne
+    - tokyo
+    - sao paulo
+    llm_criteria: 'The seeker is a software engineer transitioning INTO product management with NO prior
+      product-manager or business-analyst job experience. ACCEPT a PM role ONLY if it does NOT require
+      prior PM or BA experience — someone coming from a software-engineering background could plausibly
+      qualify. ACCEPT associate / entry-level / rotational PM programs, and roles that ask for a technical
+      or engineering background instead of years of PM experience. REJECT any role that requires N years
+      of product management or business-analysis experience, or is senior/lead/principal/group scope.
+      Prefer roles remote in the US.
+
+      '
+  swe:
+    label: SWE · 2-3 YOE · Remote-US or DC hybrid
+    hidden: true
+    title_include:
+    - software engineer
+    - software developer
+    - software development engineer
+    - \bsde\b
+    - full[\s-]?stack
+    - back[\s-]?end
+    - front[\s-]?end
+    - \bswe\b
+    - web engineer
+    - product engineer
+    - platform engineer
+    title_exclude:
+    - senior
+    - \bsr\.?\b
+    - staff
+    - principal
+    - distinguished
+    - \blead\b
+    - \biii\b
+    - \biv\b
+    - director
+    - manager
+    - architect
+    - head of
+    - \bvp\b
+    - intern
+    remote_us_ok: true
+    location_include:
+    - washington,?\s*d\.?c\.?
+    - \bd\.?c\.?\b
+    - district of columbia
+    - arlington
+    - alexandria
+    - mclean
+    - reston
+    - tysons
+    - herndon
+    - fairfax
+    - falls church
+    - bethesda
+    - rockville
+    - silver spring
+    - vienna,?\s*(va|virginia)
+    location_exclude:
+    - canada
+    - united kingdom
+    - \buk\b
+    - ireland
+    - germany
+    - france
+    - spain
+    - portugal
+    - poland
+    - romania
+    - india
+    - singapore
+    - australia
+    - brazil
+    - mexico
+    - europe
+    - emea
+    - apac
+    - latam
+    - toronto
+    - vancouver
+    - montreal
+    - ontario
+    - dublin
+    - london
+    - berlin
+    - munich
+    - paris
+    - amsterdam
+    - tel aviv
+    - bengaluru
+    - bangalore
+    - hyderabad
+    - gurgaon
+    - pune
+    - sydney
+    - melbourne
+    - tokyo
+    - sao paulo
+    yoe_max: 3
+    llm_criteria: 'The seeker is a software engineer with ~2-3 years of experience seeking mid/early-career
+      IC engineering roles. ACCEPT a role ONLY if BOTH hold: (1) it targets roughly 0-4 years of experience
+      (entry-to-mid) and is NOT senior, staff, principal, lead, or a management role; AND (2) location
+      is EITHER fully remote and open to candidates in the United States, OR hybrid/onsite within commuting
+      distance of Washington, DC (DC, Arlington/Alexandria VA, Bethesda/Rockville MD, Reston/Tysons/McLean).
+      REJECT roles needing 5+ years, senior-coded titles, remote-only-outside-US, or hybrid tied to a
+      different metro (NYC/SF/Seattle/Austin/Europe only).
+
+      '

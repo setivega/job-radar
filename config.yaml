@@ -1,0 +1,59 @@
+# ============================================================================
+# job-radar configuration
+# ============================================================================
+
+settings:
+  request_timeout: 20      # some large boards (600KB+) are slow; be forgiving
+  max_workers: 16
+  db_path: data/seen.db
+
+  # --- LLM filter (optional) ------------------------------------------------
+  # Precise judgment of the fuzzy criteria (YOE level, "no PM experience", DC
+  # commutable, etc.). Auto-disabled if ANTHROPIC_API_KEY is not set.
+  llm:
+    enabled: true
+    model: claude-haiku-4-5-20251001   # cheap + fast; good enough for yes/no
+    max_candidates_per_run: 60         # cost cap; extras defer to next run
+
+  # --- Aggregator breadth layer (optional) ----------------------------------
+  # Catches companies not in companies.yaml. Free keys: developer.adzuna.com
+  adzuna:
+    enabled: true             # activates the moment you add free keys (2 min: developer.adzuna.com)
+    country: us
+    app_id_env: ADZUNA_APP_ID
+    app_key_env: ADZUNA_APP_KEY
+    # This is the fix for "there are DC PM roles but the bot finds 1": Adzuna
+    # indexes EVERY employer (gov contractors, associations, agencies, firms not
+    # on any ATS we poll) and searches server-side. Results still run through your
+    # profile filters (title/seniority/location/LLM), so only entry DC PM survive.
+    queries:
+      - what: "product manager"
+        where: "Washington, DC"
+        distance: 45          # miles — covers the whole DC metro
+        max_days_old: 7
+      - what: "product owner"
+        where: "Washington, DC"
+        distance: 45
+        max_days_old: 14
+      - what: "associate product manager"
+        where: "Washington, DC"
+        distance: 45
+        max_days_old: 21
+      - what: "product manager remote"   # remote-US product roles
+        max_days_old: 7
+
+  # --- Notifications --------------------------------------------------------
+  notify:
+    console: true             # always prints to stdout
+    jsonl: true               # appends matches to data/matches-<profile>.jsonl
+    webhook:                  # Slack or Discord incoming webhook
+      enabled: false
+      url_env: JOB_WEBHOOK_URL
+    email:
+      enabled: false
+      smtp_host: smtp.gmail.com
+      smtp_port: 587
+      user_env: SMTP_USER     # e.g. your gmail address
+      password_env: SMTP_PASS # a Gmail *app password*, not your login password
+      from: you@example.com
+      to: you@example.com
